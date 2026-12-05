@@ -1,0 +1,661 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Italiana&family=Parisienne&display=swap');
+
+:root {
+    --ink: #fff8fb;
+    --muted: #d9c3ce;
+    --rose: #f69bc0;
+    --deep-rose: #d94d88;
+    --wine: #180913;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    overflow: hidden;
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+    background: #10070d;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.password-screen {
+    position: relative;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    width: 100vw;
+    min-height: 100svh;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(215, 82, 141, .24), transparent 28rem),
+        radial-gradient(circle at 85% 80%, rgba(115, 61, 139, .22), transparent 32rem),
+        linear-gradient(145deg, #1d0d18 0%, #0c080e 58%, #160711 100%);
+    transition: opacity .9s ease, visibility .9s ease, transform 1s cubic-bezier(.2,.8,.2,1);
+}
+
+.password-screen::before,
+.password-screen::after {
+    content: "";
+    position: absolute;
+    width: 32rem;
+    height: 32rem;
+    border: 1px solid rgba(255, 196, 217, .07);
+    border-radius: 50%;
+}
+
+.password-screen::before {
+    top: -20rem;
+    right: -8rem;
+}
+
+.password-screen::after {
+    bottom: -23rem;
+    left: -11rem;
+}
+
+.password-screen.is-opening {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.04);
+}
+
+.password-glow {
+    position: absolute;
+    width: 34rem;
+    height: 34rem;
+    border-radius: 50%;
+    background: rgba(226, 88, 149, .12);
+    filter: blur(70px);
+}
+
+.password-card {
+    position: relative;
+    width: min(29rem, calc(100vw - 2rem));
+    padding: 3.2rem 3.2rem 2.8rem;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, .11);
+    border-radius: 2px;
+    background: linear-gradient(145deg, rgba(255,255,255,.08), rgba(255,255,255,.025));
+    box-shadow: 0 32px 80px rgba(0, 0, 0, .38);
+    backdrop-filter: blur(24px);
+}
+
+.seal,
+.monogram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.seal {
+    width: 6.25rem;
+    height: 6.25rem;
+    margin: 0 auto 1.8rem;
+    border: 1px solid rgba(255, 205, 222, .26);
+    border-radius: 50%;
+    font-family: "Italiana", serif;
+    font-size: 1.35rem;
+}
+
+.seal i,
+.monogram i {
+    margin: 0 .2rem;
+    color: var(--rose);
+    font-family: "Parisienne", cursive;
+    font-style: normal;
+}
+
+.eyebrow,
+.hero-kicker,
+.dialog-kicker {
+    margin: 0;
+    color: #d6a7ba;
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .34em;
+}
+
+.password-card h1 {
+    margin: .85rem 0 .5rem;
+    font-family: "Italiana", serif;
+    font-size: clamp(2.15rem, 7vw, 3.25rem);
+    font-weight: 400;
+    line-height: 1;
+}
+
+.password-copy {
+    margin: 0 0 2rem;
+    color: var(--muted);
+    font-size: .91rem;
+}
+
+.password-card form {
+    text-align: left;
+}
+
+.password-card label {
+    display: block;
+    margin-bottom: .55rem;
+    color: #dec5d0;
+    font-size: .75rem;
+    letter-spacing: .08em;
+}
+
+.password-field {
+    display: flex;
+    min-height: 3.7rem;
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(0,0,0,.14);
+}
+
+.password-field:focus-within {
+    border-color: rgba(246,155,192,.55);
+    box-shadow: 0 0 0 3px rgba(246,155,192,.07);
+}
+
+.password-field input {
+    min-width: 0;
+    flex: 1;
+    border: 0;
+    outline: 0;
+    padding: 0 1rem;
+    color: white;
+    background: transparent;
+}
+
+.password-field input::placeholder {
+    color: #886f7b;
+}
+
+.password-field button {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin: .35rem;
+    border: 0;
+    padding: .7rem 1rem;
+    color: #351021;
+    background: linear-gradient(135deg, #ffd0e1, #e991b5);
+    transition: transform .2s ease, filter .2s ease;
+}
+
+.password-field button:hover {
+    filter: brightness(1.08);
+    transform: translateX(2px);
+}
+
+.password-field button svg {
+    width: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+}
+
+#msg {
+    min-height: 1.2rem;
+    margin: .7rem 0 0;
+    color: #ffadc9;
+    font-size: .78rem;
+    text-align: center;
+}
+
+.main-content {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    overflow: hidden;
+    visibility: hidden;
+    opacity: 0;
+    background:
+        radial-gradient(circle at 50% 42%, rgba(217,77,136,.16), transparent 20rem),
+        linear-gradient(145deg, #160811 0%, #09070b 55%, #180912 100%);
+    transition: opacity 1.2s ease .15s;
+}
+
+.main-content.is-visible {
+    visibility: visible;
+    opacity: 1;
+}
+
+#nightCanvas,
+#petals {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#nightCanvas {
+    z-index: 0;
+}
+
+#petals {
+    z-index: 2;
+    pointer-events: none;
+}
+
+.ambient-orb {
+    position: absolute;
+    z-index: 1;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: .28;
+}
+
+.orb-one {
+    top: 5%;
+    left: 8%;
+    width: 14rem;
+    height: 14rem;
+    background: #9c3673;
+}
+
+.orb-two {
+    right: 5%;
+    bottom: 5%;
+    width: 18rem;
+    height: 18rem;
+    background: #592c73;
+}
+
+.topbar {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 6.5rem;
+    padding: 0 5vw;
+}
+
+.monogram {
+    width: 3.2rem;
+    height: 3.2rem;
+    color: white;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 50%;
+    text-decoration: none;
+    font-family: "Italiana", serif;
+}
+
+.topbar p {
+    margin: 0;
+    color: #a9949f;
+    font-size: .72rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.live-dot {
+    display: inline-block;
+    width: .42rem;
+    height: .42rem;
+    margin-right: .55rem;
+    border-radius: 50%;
+    background: #f59abb;
+    box-shadow: 0 0 12px #f59abb;
+}
+
+.hero {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+}
+
+.hero-kicker {
+    margin-bottom: 1.1rem;
+}
+
+.names {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(.8rem, 2.5vw, 2.5rem);
+}
+
+.names h1 {
+    margin: 0;
+    font-family: "Italiana", serif;
+    font-size: clamp(3.1rem, 7.5vw, 7.5rem);
+    font-weight: 400;
+    line-height: .95;
+    letter-spacing: -.04em;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 1.4s ease, transform 1.4s cubic-bezier(.2,.8,.2,1);
+}
+
+.names.is-blooming h1 {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.name-heart {
+    color: #ec82aa;
+    font-size: clamp(1.4rem, 3vw, 2.7rem);
+    opacity: 0;
+    text-shadow: 0 0 24px rgba(236,130,170,.55);
+    animation: heartBeat 2.4s ease-in-out infinite;
+    transition: opacity 1.4s ease 1s;
+}
+
+.names.is-blooming .name-heart {
+    opacity: 1;
+}
+
+.heart-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(10rem, 20vw, 15rem);
+    height: clamp(8.5rem, 17vw, 13.5rem);
+    margin: -.2rem 0 -.4rem;
+}
+
+.heart-halo {
+    position: absolute;
+    width: 70%;
+    height: 70%;
+    border-radius: 50%;
+    background: #df5b94;
+    filter: blur(35px);
+    opacity: .32;
+    animation: haloPulse 3s ease-in-out infinite;
+}
+
+.heart-svg {
+    position: relative;
+    z-index: 2;
+    width: 70%;
+    filter: drop-shadow(0 15px 24px rgba(175,39,101,.32));
+    animation: floatHeart 4s ease-in-out infinite;
+}
+
+.heart-shine {
+    animation: shine 3s ease-in-out infinite;
+}
+
+.orbit-dot {
+    position: absolute;
+    z-index: 3;
+    width: .32rem;
+    height: .32rem;
+    border-radius: 50%;
+    background: #ffd6e5;
+    box-shadow: 0 0 10px #ffb0cd;
+}
+
+.dot-one {
+    top: 21%;
+    left: 13%;
+}
+
+.dot-two {
+    right: 10%;
+    bottom: 24%;
+}
+
+.promise {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    min-height: 3.5rem;
+    width: min(42rem, 85vw);
+}
+
+.promise h2 {
+    margin: 0;
+    color: #f4dce5;
+    font-family: "Parisienne", cursive;
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.promise-line {
+    width: clamp(2rem, 7vw, 5.5rem);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(244,169,199,.65));
+}
+
+.promise-line:last-child {
+    transform: scaleX(-1);
+}
+
+.message {
+    position: absolute;
+    z-index: 3;
+    padding: .6rem .85rem;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 999px;
+    color: rgba(255,235,243,.78);
+    background: rgba(255,255,255,.035);
+    backdrop-filter: blur(8px);
+    font-size: clamp(.65rem, 1vw, .78rem);
+    opacity: 0;
+    animation: floatMessage 8s ease-in-out infinite;
+}
+
+.petal {
+    position: absolute;
+    top: -2rem;
+    width: .55rem;
+    height: .85rem;
+    border-radius: 80% 0 80% 0;
+    background: linear-gradient(135deg, #ffc1d6, #df7da5);
+    opacity: .72;
+    animation: petalFall var(--duration) linear var(--delay) infinite;
+}
+
+.love-note-button {
+    position: absolute;
+    z-index: 8;
+    right: 5vw;
+    bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    border: 1px solid rgba(255,255,255,.11);
+    border-radius: 999px;
+    padding: .75rem 1.1rem;
+    color: #f7dee7;
+    background: rgba(255,255,255,.055);
+    backdrop-filter: blur(12px);
+}
+
+.love-note-button span:last-child {
+    color: #ef91b6;
+    font-size: 1.1rem;
+}
+
+.love-dialog {
+    width: min(31rem, calc(100vw - 2rem));
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 2px;
+    padding: 3.2rem;
+    color: white;
+    background: rgba(29,14,24,.96);
+    box-shadow: 0 30px 90px rgba(0,0,0,.65);
+}
+
+.love-dialog::backdrop {
+    background: rgba(7,4,7,.72);
+    backdrop-filter: blur(8px);
+}
+
+.love-dialog h2 {
+    margin: .8rem 0 .5rem;
+    font-family: "Parisienne", cursive;
+    font-size: 3.4rem;
+    font-weight: 400;
+}
+
+.love-dialog > p:not(.dialog-kicker) {
+    margin: 0;
+    color: #dcc7d0;
+    font-family: "Italiana", serif;
+    font-size: 1.35rem;
+    line-height: 1.65;
+}
+
+.dialog-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    color: white;
+    background: transparent;
+}
+
+.dialog-signature {
+    margin-top: 2rem;
+    color: #c8abb7;
+    font-size: .78rem;
+    letter-spacing: .08em;
+}
+
+.dialog-signature span {
+    color: #ef91b6;
+}
+
+@keyframes heartBeat {
+    0%,100% { transform: scale(1); }
+    15% { transform: scale(1.16); }
+    30% { transform: scale(1); }
+}
+
+@keyframes haloPulse {
+    0%,100% { transform: scale(.85); opacity: .24; }
+    50% { transform: scale(1.12); opacity: .42; }
+}
+
+@keyframes floatHeart {
+    0%,100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+@keyframes shine {
+    0%,100% { opacity: .55; }
+    50% { opacity: 1; }
+}
+
+@keyframes floatMessage {
+    0%,100% { opacity: 0; transform: translateY(12px); }
+    20%,75% { opacity: 1; }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes petalFall {
+    0% { transform: translate3d(0,-5vh,0) rotate(0deg); }
+    100% { transform: translate3d(var(--drift),105vh,0) rotate(540deg); }
+}
+
+@media (max-width: 700px) {
+    .password-card {
+        padding: 2.5rem 1.25rem 2rem;
+    }
+
+    .topbar {
+        height: 5.2rem;
+    }
+
+    .topbar p {
+        max-width: 10rem;
+        text-align: right;
+        line-height: 1.5;
+    }
+
+    .names {
+        flex-direction: column;
+        gap: .15rem;
+    }
+
+    .names h1 {
+        font-size: clamp(3.4rem, 16vw, 5.4rem);
+    }
+
+    .name-heart {
+        height: 1.7rem;
+    }
+
+    .heart-stage {
+        width: 11rem;
+        height: 9.5rem;
+        margin: -.2rem 0 -.8rem;
+    }
+
+    .promise-line {
+        display: none;
+    }
+
+    .promise h2 {
+        font-size: 2.2rem;
+    }
+
+    .love-note-button {
+        right: 50%;
+        bottom: 1.4rem;
+        transform: translateX(50%);
+    }
+
+    .message {
+        display: none;
+    }
+}
+
+@media (max-height: 700px) and (min-width: 701px) {
+    .topbar {
+        height: 4.8rem;
+    }
+
+    .hero-kicker {
+        margin-bottom: .5rem;
+    }
+
+    .heart-stage {
+        width: 9.5rem;
+        height: 8rem;
+    }
+
+    .names h1 {
+        font-size: clamp(3.2rem, 6vw, 5.5rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
