@@ -17,13 +17,14 @@ passwordInput.addEventListener("input", () => {
 
 function checkPass() {
     if (passwordInput.value === correctPassword) {
+        const reveal = document.getElementById("unlockReveal");
+        reveal.classList.add("is-active");
         passwordScreen.classList.add("is-opening");
-        mainContent.classList.add("is-visible");
-        mainContent.setAttribute("aria-hidden", "false");
 
         setTimeout(() => {
-            passwordScreen.style.display = "none";
-        }, 900);
+            mainContent.classList.add("is-visible");
+            mainContent.setAttribute("aria-hidden", "false");
+        }, 650);
 
         createPetals();
         createMessages();
@@ -33,6 +34,12 @@ function checkPass() {
         setTimeout(() => {
             document.querySelector(".names").classList.add("is-blooming");
         }, 900);
+
+        setTimeout(() => {
+            passwordScreen.style.display = "none";
+            reveal.classList.remove("is-active");
+            reveal.setAttribute("aria-hidden", "true");
+        }, 2300);
     } else {
         message.textContent = "That is not the secret. Try once more, my love.";
         passwordInput.setAttribute("aria-invalid", "true");
@@ -57,11 +64,11 @@ function createPetals() {
 
 function createMessages() {
     const messages = [
-        "You’re my universe",
-        "My heart is yours",
-        "Forever feels real",
-        "My favorite place",
-        "I love you, Rafa"
+        "Every star led me to you",
+        "My heart feels at home with you",
+        "In every tomorrow, choose us",
+        "You make ordinary moments eternal",
+        "Rafa, you are my forever"
     ];
     const positions = [
         ["8%", "25%"],

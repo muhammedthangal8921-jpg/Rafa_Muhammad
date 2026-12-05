@@ -76,6 +76,109 @@ button {
     transform: scale(1.04);
 }
 
+.unlock-reveal {
+    position: fixed;
+    z-index: 40;
+    inset: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.unlock-reveal.is-active {
+    visibility: visible;
+}
+
+.reveal-panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50.4%;
+    background:
+        radial-gradient(circle at 50% 50%, rgba(222, 109, 157, .12), transparent 18rem),
+        linear-gradient(145deg, #1d0d18, #0a070c);
+}
+
+.reveal-left {
+    left: 0;
+    border-right: 1px solid rgba(255,255,255,.06);
+}
+
+.reveal-right {
+    right: 0;
+    border-left: 1px solid rgba(255,255,255,.06);
+}
+
+.unlock-reveal.is-active .reveal-left {
+    animation: revealLeft 2.2s cubic-bezier(.77,0,.18,1) forwards;
+}
+
+.unlock-reveal.is-active .reveal-right {
+    animation: revealRight 2.2s cubic-bezier(.77,0,.18,1) forwards;
+}
+
+.reveal-light {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    opacity: 0;
+    background: #ffd1e2;
+    filter: blur(12px);
+    transform: translate(-50%, -50%) scale(.2);
+}
+
+.unlock-reveal.is-active .reveal-light {
+    animation: revealLight 1.7s .35s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+.reveal-content {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+}
+
+.unlock-reveal.is-active .reveal-content {
+    animation: revealContent 1.65s .15s ease forwards;
+}
+
+.reveal-seal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 7.5rem;
+    height: 7.5rem;
+    margin-bottom: 1.4rem;
+    border: 1px solid rgba(255, 220, 232, .55);
+    border-radius: 50%;
+    font-family: "Italiana", serif;
+    font-size: 1.55rem;
+    box-shadow: 0 0 0 8px rgba(255,255,255,.025), 0 0 50px rgba(241,128,174,.22);
+}
+
+.reveal-seal i {
+    margin: 0 .22rem;
+    color: #f69bc0;
+    font-family: "Parisienne", cursive;
+    font-style: normal;
+}
+
+.reveal-content p {
+    margin: 0;
+    color: #e4c5d1;
+    font-size: .65rem;
+    font-weight: 600;
+    letter-spacing: .36em;
+}
+
 .password-glow {
     position: absolute;
     width: 34rem;
@@ -543,6 +646,32 @@ button {
 
 .dialog-signature span {
     color: #ef91b6;
+}
+
+@keyframes revealLeft {
+    0% { transform: translateX(0); }
+    35% { transform: translateX(0); }
+    100% { transform: translateX(-101%); }
+}
+
+@keyframes revealRight {
+    0% { transform: translateX(0); }
+    35% { transform: translateX(0); }
+    100% { transform: translateX(101%); }
+}
+
+@keyframes revealLight {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(.2); }
+    25% { opacity: 1; transform: translate(-50%, -50%) scale(2.2); }
+    55% { opacity: .8; transform: translate(-50%, -50%) scale(14); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(24); }
+}
+
+@keyframes revealContent {
+    0% { opacity: 0; filter: blur(8px); transform: translate(-50%, -50%) scale(.86); }
+    35% { opacity: 1; filter: blur(0); transform: translate(-50%, -50%) scale(1); }
+    70% { opacity: 1; filter: blur(0); transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; filter: blur(5px); transform: translate(-50%, -50%) scale(1.08); }
 }
 
 @keyframes heartBeat {
